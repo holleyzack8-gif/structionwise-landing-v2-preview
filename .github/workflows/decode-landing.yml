@@ -1,0 +1,30 @@
+name: Decode landing.html
+on:
+  push:
+    paths:
+      - landing.html.gz.b64
+      - .github/workflows/decode-landing.yml
+  workflow_dispatch:
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode gzip payload to landing.html
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, pathlib
+          b64 = pathlib.Path('landing.html.gz.b64').read_text().strip()
+          html = gzip.decompress(base64.b64decode(b64))
+          pathlib.Path('landing.html').write_bytes(html)
+          print(len(html))
+          PY
+      - name: Commit landing.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add landing.html
+          git diff --cached --quiet || git commit -m "Add full marketing landing v2 HTML for phone preview"
+          git push

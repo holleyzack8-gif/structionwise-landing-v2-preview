@@ -4,829 +4,258 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StructionWise — Marketing landing v2 (review)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --sw-bg: #FAFAF8;
-      --sw-surface: #FFFFFF;
-      --sw-surface-2: #F6F6F3;
-      --sw-ink: #0D1B2A;
-      --sw-ink-2: #243447;
-      --sw-ink-3: #4A5A6E;
-      --sw-muted: #7C8A9B;
-      --sw-muted-2: #A8B2BD;
-      --sw-rule: #E7E5DF;
-      --sw-rule-2: #F0EEE8;
-      --sw-navy: #1E3A5F;
-      --sw-navy-hover: #2B5280;
-      --sw-navy-tint: #EDF2F8;
-      --sw-navy-tint-2: #E1EAF4;
-      --sw-brass: #B08A3E;
-      --sw-brass-2: #8C6D2E;
-      --sw-brass-tint: #F4EDDB;
-      --sw-green: #2F6B4A;
-      --sw-amber: #C28A2E;
-      --sw-red: #8C2B1F;
-      --sw-on-navy: #FFFFFF;
-      --sw-shadow-modal: 0 8px 32px rgba(30, 58, 95, 0.12);
-      --chip-green-fg: #2F6B4A;
-      --chip-red-fg: #8C2B1F;
-      --md-bg: var(--sw-bg);
-      --md-surface: var(--sw-surface);
-      --md-surface-2: var(--sw-surface-2);
-      --md-ink: var(--sw-ink);
-      --md-ink-2: var(--sw-ink-2);
-      --md-muted: var(--sw-muted);
-      --md-muted-2: var(--sw-muted-2);
-      --md-rule: var(--sw-rule);
-      --md-brass: var(--sw-brass);
-      --md-brass-2: var(--sw-brass-2);
-      --md-brass-tint: var(--sw-brass-tint);
-      --md-navy: var(--sw-navy);
-      --md-navy-hover: var(--sw-navy-hover);
-      --md-on-primary: var(--sw-on-navy);
-      --md-paper: #FDFDFC;
-      --md-paper-warm: #F7F4EE;
-      --md-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-      --md-sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
-      --md-mono: "Geist Mono", ui-monospace, Menlo, monospace;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: var(--md-sans);
-      background: var(--md-bg);
-      color: var(--md-ink);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; }
-
-    /* ── Review chrome (not part of the live page) ── */
-    .review-header {
-      position: sticky; top: 0; z-index: 200;
-      background: rgba(228, 225, 218, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #D0CCC4;
-      padding: 16px 24px 12px;
-    }
-    .review-header h1 {
-      margin: 0 0 4px;
-      font-family: var(--md-serif);
-      font-weight: 400;
-      font-size: 22px;
-      letter-spacing: -0.02em;
-    }
-    .review-header p {
-      margin: 0 0 12px;
-      font-size: 13px;
-      color: var(--sw-muted);
-      max-width: 92ch;
-      line-height: 1.5;
-    }
-    .section-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    .section-nav a {
-      border: 1px solid #CFC9BD;
-      background: var(--sw-surface);
-      color: var(--sw-ink-2);
-      font: 500 12px/1 var(--md-sans);
-      padding: 8px 14px;
-      border-radius: 999px;
-    }
-    .section-nav a.rec { background: var(--sw-brass-tint); border-color: var(--sw-brass); }
-    .page-canvas { background: var(--md-bg); }
-
-    /* ── Marketing chrome (matches live marketing.css) ── */
-    .md-wrap { max-width: 1280px; margin: 0 auto; padding: 0 56px; }
-    @media (max-width: 760px) { .md-wrap { padding: 0 24px; } }
-    .md-kicker {
-      font-family: var(--md-mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--md-brass-2);
-    }
-    .md-brass-em {
-      font-family: var(--md-serif);
-      font-style: italic;
-      font-weight: 500;
-      color: var(--md-brass-2);
-      letter-spacing: -0.012em;
-      font-size: 1.04em;
-    }
-    .md-nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(250, 250, 248, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--md-rule);
-    }
-    .review-header ~ .page-canvas .md-nav { top: 0; }
-    .md-nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 18px 56px; max-width: 1280px; margin: 0 auto;
-    }
-    @media (max-width: 760px) { .md-nav-inner { padding: 14px 20px; gap: 12px; } }
-    .md-brand { display: flex; align-items: center; gap: 14px; }
-    .md-brand-word {
-      font-weight: 600; font-size: 21px; letter-spacing: -0.022em; line-height: 1;
-    }
-    .md-brand-word em {
-      font-family: var(--md-serif); font-style: italic; font-weight: 500;
-      color: var(--md-brass-2); font-size: 22px; margin-left: 0.02em;
-    }
-    .md-nav-links { display: flex; align-items: center; gap: 32px; }
-    @media (max-width: 760px) {
-      .md-nav-links { gap: 18px; }
-      .md-nav-only-desktop { display: none; }
-    }
-    .md-nav-links a { font-size: 14.5px; color: var(--md-muted); }
-    .md-nav-links a:hover { color: var(--md-ink); }
-    .md-nav-cta, .md-btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px;
-      background: var(--md-navy);
-      color: var(--md-on-primary) !important;
-      font-weight: 600; font-size: 14px;
-      border-radius: 2px; border: none; cursor: pointer;
-    }
-    .md-nav-cta:hover, .md-btn-primary:hover { background: var(--md-navy-hover); }
-    .md-btn-primary { padding: 16px 26px; font-size: 15px; gap: 10px; }
-    .md-btn-ghost {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 16px 24px;
-      background: transparent; color: var(--md-ink);
-      font-weight: 500; font-size: 15px;
-      border: 1px solid var(--md-rule); border-radius: 2px;
-    }
-    .md-btn-ghost:hover { border-color: var(--md-navy); color: var(--md-navy); }
-
-    .md-hero { padding: 96px 0 80px; position: relative; overflow: hidden; border-bottom: 1px solid var(--md-rule); }
-    @media (max-width: 760px) { .md-hero { padding: 56px 0 48px; } }
-    .md-hero::before {
-      content: "";
-      position: absolute; top: -30%; right: -10%;
-      width: 760px; height: 760px;
-      background: radial-gradient(ellipse at center, rgba(30, 58, 95, 0.06), transparent 65%);
-      pointer-events: none;
-    }
-    .md-hero-inner { position: relative; max-width: 920px; }
-    .md-hero-kicker { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
-    .md-hero-kicker .r { flex: 0 0 48px; height: 1px; background: var(--md-brass); }
-    .md-hero h1 {
-      font-family: var(--md-serif); font-weight: 400;
-      font-size: clamp(44px, 8vw, 88px);
-      line-height: 0.98; letter-spacing: -0.028em;
-      margin: 0 0 32px; text-wrap: balance;
-    }
-    .md-hero .lede {
-      font-family: var(--md-serif); font-style: italic; font-weight: 400;
-      font-size: clamp(18px, 2.4vw, 24px);
-      color: var(--md-muted); line-height: 1.45;
-      margin: 0 0 32px; max-width: 720px;
-    }
-    .md-hero-ctas { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
-
-    .md-band { padding: 120px 0; border-bottom: 1px solid var(--md-rule); }
-    @media (max-width: 760px) { .md-band { padding: 72px 0; } }
-    .md-band-hd { max-width: 880px; margin-bottom: 56px; }
-    .md-band-kicker { display: inline-block; margin-bottom: 18px; }
-    .md-band-hd h2 {
-      font-family: var(--md-serif); font-weight: 400;
-      font-size: clamp(32px, 5.5vw, 56px);
-      line-height: 1.02; letter-spacing: -0.024em; margin: 0; text-wrap: balance;
-    }
-    .md-band-hd .sub {
-      font-family: var(--md-serif); font-style: italic; font-size: 20px;
-      color: var(--md-muted); margin: 18px 0 0; max-width: 640px; line-height: 1.5;
-    }
-
-    .md-layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--md-rule); }
-    @media (max-width: 900px) { .md-layers { grid-template-columns: 1fr; } }
-    .md-layer { padding: 40px 36px 44px; border-right: 1px solid var(--md-rule); background: var(--md-surface); }
-    .md-layer:last-child { border-right: 0; }
-    @media (max-width: 900px) {
-      .md-layer { border-right: 0; border-bottom: 1px solid var(--md-rule); }
-      .md-layer:last-child { border-bottom: 0; }
-    }
-    .md-layer-num {
-      font-family: var(--md-mono); font-size: 11px; letter-spacing: 0.18em;
-      color: var(--md-brass); margin-bottom: 18px; text-transform: uppercase;
-    }
-    .md-layer h3 {
-      font-family: var(--md-serif); font-weight: 400; font-size: 28px;
-      margin: 0 0 16px; letter-spacing: -0.016em; line-height: 1.12;
-    }
-    .md-layer p { margin: 0; font-size: 15px; color: var(--md-muted); line-height: 1.6; }
-
-    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid var(--md-rule); background: var(--md-surface); }
-    @media (max-width: 1000px) { .q-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .q-grid { grid-template-columns: 1fr; } }
-    .q-cell { padding: 28px 24px; border-right: 1px solid var(--md-rule); }
-    .q-cell:last-child { border-right: 0; }
-    @media (max-width: 1000px) { .q-cell { border-bottom: 1px solid var(--md-rule); } }
-    .q-num { font-family: var(--md-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--md-brass); margin-bottom: 12px; }
-    .q-cell h3 { font-family: var(--md-serif); font-weight: 400; font-size: 20px; margin: 0 0 8px; letter-spacing: -0.016em; }
-    .q-cell p { margin: 0; font-size: 13.5px; color: var(--md-muted); line-height: 1.5; }
-
-    .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
-    @media (max-width: 980px) { .split { grid-template-columns: 1fr; } }
-    .split-copy h3 {
-      font-family: var(--md-serif); font-weight: 400; font-size: 36px;
-      letter-spacing: -0.022em; margin: 0 0 16px; line-height: 1.08;
-    }
-    .split-copy p { font-size: 16px; color: var(--md-muted); line-height: 1.6; margin: 0 0 16px; }
-    .split-copy .fine { font-size: 13px; color: var(--md-muted-2); }
-
-    /* Browser frame */
-    .frame {
-      border: 1px solid var(--md-rule);
-      background: var(--md-surface);
-      box-shadow: var(--sw-shadow-modal);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .frame-bar {
-      display: flex; align-items: center; gap: 8px;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--md-rule);
-      background: var(--md-surface-2);
-    }
-    .frame-bar .dots { display: flex; gap: 6px; }
-    .frame-bar .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--md-rule); }
-    .frame-bar .url {
-      flex: 1; text-align: center;
-      font-family: var(--md-mono); font-size: 12px; color: var(--md-muted);
-    }
-    .hero-tabs {
-      display: flex; gap: 0; border-bottom: 1px solid var(--sw-rule-2);
-      background: var(--sw-bg); padding: 0 16px;
-    }
-    .hero-tabs button {
-      padding: 12px 16px; background: none; border: none;
-      border-bottom: 2px solid transparent; margin-bottom: -1px;
-      font-size: 13.5px; color: var(--sw-muted); cursor: pointer;
-    }
-    .hero-tabs button.active { font-weight: 600; color: var(--sw-ink); border-bottom-color: var(--sw-navy); }
-    .hero-pane { display: none; background: var(--sw-bg); }
-    .hero-pane.active { display: block; }
-    .dash { padding: 24px 28px 32px; max-height: 560px; overflow: auto; }
-    @media (max-width: 760px) { .dash { padding: 16px 14px 24px; max-height: 480px; } }
-
-    /* Product UI primitives */
-    .kicker { font: 400 10.5px/1 var(--md-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sw-muted); margin-bottom: 8px; }
-    .page-title { font-family: var(--md-serif); font-size: 32px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 6px; }
-    .subtitle { font-size: 14px; color: var(--sw-muted); margin: 0 0 18px; }
-    .card { background: var(--sw-surface); border: 1px solid var(--sw-rule); border-radius: 6px; }
-    .card + .card { margin-top: 16px; }
-    .card-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-      padding: 14px 20px; border-bottom: 1px solid var(--sw-rule-2);
-    }
-    .card-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
-    .card-head h3 em, .card-head .em { font-style: italic; font-weight: 400; color: var(--sw-muted); margin-left: 4px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 8px; border-radius: 2px;
-      font: 500 10px/1.2 var(--md-mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
-    }
-    .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .chip.green { background: color-mix(in srgb, var(--sw-green) 14%, white); color: var(--sw-green); }
-    .chip.navy { background: #E4EAF2; color: var(--sw-navy); }
-    .chip.amber { background: color-mix(in srgb, var(--sw-amber) 16%, white); color: #8A6416; }
-    .chip.brass { background: var(--sw-brass-tint); color: var(--sw-brass-2); }
-    .chip.red { background: color-mix(in srgb, var(--sw-red) 14%, white); color: var(--sw-red); }
-    .chip.plus { background: color-mix(in srgb, var(--sw-red) 14%, white); color: var(--chip-red-fg); letter-spacing: 0.04em; min-width: 64px; justify-content: center; }
-    .chip.minus { background: color-mix(in srgb, var(--sw-green) 14%, white); color: var(--chip-green-fg); letter-spacing: 0.04em; min-width: 64px; justify-content: center; }
-    .btn-navy {
-      background: var(--sw-navy); color: var(--sw-on-navy); border: none; border-radius: 4px;
-      padding: 8px 14px; font: 500 13px/1 var(--md-sans); cursor: pointer;
-    }
-    table.ui { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--sw-ink-2); }
-    table.ui th {
-      font: 500 9.5px/1 var(--md-mono); letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--sw-muted-2); text-align: left; padding: 12px 18px; border-bottom: 1px solid var(--sw-rule-2);
-    }
-    table.ui th.num, table.ui td.num { text-align: right; }
-    table.ui td { padding: 12px 18px; vertical-align: top; border-bottom: 1px dotted var(--sw-rule-2); }
-    table.ui tr:last-child td { border-bottom: none; }
-    .sub { font-size: 11.5px; color: var(--sw-muted); margin-top: 2px; }
-    .amount { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--sw-ink); }
-    .amount.positive::before { content: "+"; color: var(--sw-green); }
-    .amount.negative { color: var(--sw-red); }
-
-    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--sw-rule-2); border: 1px solid var(--sw-rule); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
-    @media (max-width: 800px) { .kpi-strip { grid-template-columns: 1fr 1fr; } }
-    .kpi-cell { background: var(--sw-surface); padding: 16px 18px; }
-    .kpi-label { font: 500 9.5px/1 var(--md-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sw-muted-2); margin-bottom: 8px; }
-    .kpi-value { font-family: var(--md-serif); font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-    .kpi-value.muted { color: var(--sw-muted); }
-    .kpi-sub { font-size: 11px; color: var(--sw-muted); margin-top: 4px; }
-    .kpi-sub.positive { color: var(--sw-green); }
-
-    .brief {
-      background: var(--sw-surface); border: 1px solid var(--sw-rule); border-radius: 6px;
-      padding: 16px 20px; margin-bottom: 16px;
-    }
-    .brief .k { font: 400 10px/1 var(--md-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sw-muted); margin-bottom: 8px; }
-    .brief p { margin: 0; font-size: 14px; color: var(--sw-ink-2); line-height: 1.5; }
-    .rag { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
-    .rag.green { background: var(--sw-green); }
-    .rag.amber { background: var(--sw-amber); }
-    .rag.red { background: var(--sw-red); }
-    .open-n { font-family: var(--md-serif); font-size: 17px; }
-    .open-n.warn { color: #8C2B1F; }
-
-    .kd-row {
-      display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center;
-      padding: 11px 20px; border-bottom: 1px dotted var(--sw-rule-2);
-    }
-    .kd-row:last-child { border-bottom: none; }
-    .kd-row.next { background: var(--sw-navy-tint); box-shadow: inset 3px 0 0 var(--sw-navy); }
-    .kd-row.past .kd-label, .kd-row.past .kd-date { color: var(--sw-muted); }
-    .kd-label { font-size: 14px; font-weight: 500; }
-    .kd-date { font-family: var(--md-mono); font-size: 12px; color: var(--sw-ink-2); min-width: 64px; text-align: right; }
-    .lead-line {
-      padding: 12px 20px; border-bottom: 1px solid var(--sw-rule-2);
-      background: var(--sw-navy-tint); font-size: 13.5px; color: var(--sw-ink-2); line-height: 1.45;
-    }
-    .lead-line strong { color: var(--sw-ink); }
-
-    .gantt-toolbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      padding: 10px 18px; border-bottom: 1px solid var(--sw-rule-2);
-    }
-    .gantt-meta { font-size: 12.5px; color: var(--sw-ink-2); }
-    .gantt-meta strong { color: var(--sw-ink); }
-    .zoom { display: flex; border: 1px solid var(--sw-rule); border-radius: 2px; overflow: hidden; }
-    .zoom span {
-      font-family: var(--md-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 6px 10px; color: var(--sw-muted);
-    }
-    .zoom span + span { border-left: 1px solid var(--sw-rule); }
-    .zoom span.on { background: var(--sw-navy-tint); color: var(--sw-navy); font-weight: 600; }
-    .gantt-scroll { overflow: auto; max-height: 280px; }
-    .gantt { display: grid; grid-template-columns: 220px max-content; min-width: 100%; }
-    .gantt-names { position: sticky; left: 0; z-index: 3; border-right: 1px solid var(--sw-rule); background: var(--sw-surface); }
-    .gantt-name-head, .gantt-scale {
-      position: sticky; top: 0; z-index: 2; height: 32px;
-      border-bottom: 1px solid var(--sw-rule-2); background: var(--sw-surface-2);
-    }
-    .gantt-name-head { z-index: 4; font: 400 9.5px/32px var(--md-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sw-muted); padding: 0 12px; }
-    .gantt-scale { display: grid; grid-template-columns: repeat(6, 88px); }
-    .gantt-scale span { font-family: var(--md-mono); font-size: 10px; color: var(--sw-ink-3); padding: 8px 8px 0; border-left: 1px solid var(--sw-rule-2); }
-    .wbs-row, .bar-row { height: 28px; border-bottom: 1px solid var(--sw-rule-2); }
-    .wbs-row { display: flex; align-items: center; padding: 0 12px; font-size: 12px; color: var(--sw-ink-2); gap: 6px; }
-    .wbs-row.summary { font-weight: 600; color: var(--sw-ink); }
-    .wbs-row.l2 { padding-left: 24px; }
-    .wbs-row.flash { background: var(--sw-brass-tint); }
-    .bars { position: relative; width: 528px; background-image: repeating-linear-gradient(to right, transparent, transparent 87px, var(--sw-rule-2) 87px, var(--sw-rule-2) 88px); }
-    .bar { position: absolute; top: 8px; height: 12px; border-radius: 2px; background: var(--sw-navy); }
-    .bar.summary { background: var(--sw-ink-3); height: 8px; top: 10px; }
-    .bar.critical { background: var(--sw-brass); }
-    .diamond { position: absolute; top: 8px; width: 10px; height: 10px; background: var(--sw-navy); transform: rotate(45deg); }
-    .diamond.critical { background: var(--sw-brass); }
-
-    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px 20px; }
-    .summary-stat { text-align: center; }
-    .summary-stat .num { font-family: var(--md-serif); font-size: 28px; line-height: 1; margin-bottom: 4px; }
-    .summary-stat .lbl { font-family: var(--md-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sw-muted); }
-    .progress-wrap { padding: 0 20px 16px; }
-    .progress-bar { height: 6px; background: var(--sw-surface-2); border-radius: 3px; overflow: hidden; display: flex; }
-    .seg-passed { background: var(--sw-green); width: 45%; }
-    .seg-called { background: var(--sw-navy); width: 25%; }
-    .seg-open { background: color-mix(in srgb, var(--sw-red) 40%, var(--sw-surface-2)); flex: 1; }
-    .progress-legend { display: flex; gap: 14px; margin-top: 8px; font-size: 11px; color: var(--sw-muted); }
-    .permit-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid var(--sw-rule-2); }
-    .permit-head .title { font-weight: 500; font-size: 14px; }
-    .permit-head .meta { font-size: 12px; color: var(--sw-muted); margin-top: 2px; }
-    .permit-body { padding: 0 20px 12px; background: var(--sw-surface-2); }
-    .insp-row {
-      display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px;
-      padding: 9px 0; border-bottom: 1px dotted var(--sw-rule-2); font-size: 13px;
-    }
-    .insp-row:last-child { border-bottom: none; }
-    .insp-date { font-family: var(--md-mono); font-size: 11px; color: var(--sw-muted); }
-    .status-toggle { display: inline-flex; border: 1px solid var(--sw-rule); border-radius: 4px; overflow: hidden; background: var(--sw-surface); }
-    .status-toggle span {
-      padding: 5px 8px; font-family: var(--md-mono); font-size: 9px; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--sw-muted);
-    }
-    .status-toggle span.sel-red { background: color-mix(in srgb, var(--sw-red) 14%, white); color: var(--sw-red); font-weight: 600; }
-    .status-toggle span.sel-navy { background: #E4EAF2; color: var(--sw-navy); font-weight: 600; }
-    .status-toggle span.sel-green { background: color-mix(in srgb, var(--sw-green) 14%, white); color: var(--sw-green); font-weight: 600; }
-    .sub-permit { margin: 10px 0 0 14px; padding-left: 12px; border-left: 2px solid var(--sw-rule); }
-    .sub-title { font-size: 12.5px; font-weight: 500; color: var(--sw-ink-2); margin: 8px 0; }
-
-    /* Friday report paper — report tokens only */
-    .report-doc {
-      background: var(--md-paper-warm);
-      color: #111110;
-      padding: 40px 44px 36px;
-    }
-    @media (max-width: 760px) { .report-doc { padding: 24px 18px; } }
-    .report-kicker { font-family: var(--md-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B6B68; margin-bottom: 8px; }
-    .report-title { font-family: var(--md-serif); font-size: 28px; font-weight: 400; margin: 0 0 4px; letter-spacing: -0.02em; }
-    .report-meta { font-size: 13px; color: #6B6B68; margin-bottom: 22px; }
-    .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    @media (max-width: 700px) { .report-grid { grid-template-columns: 1fr; } }
-    .report-h { font-family: var(--md-serif); font-size: 18px; font-weight: 500; margin: 0 0 10px; }
-    .report-doc ul { margin: 0; padding: 0 0 0 18px; }
-    .report-doc li { font-size: 13.5px; line-height: 1.5; margin-bottom: 8px; }
-    .c-row { padding: 10px 0; border-bottom: 1px dotted #E4E2DD; font-size: 13px; }
-    .c-row:last-child { border-bottom: none; }
-    .c-party { font-family: var(--md-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B68; margin-top: 4px; }
-    .c-age { color: #8C2B1F; font-weight: 500; }
-
-    .who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--md-rule); }
-    @media (max-width: 900px) { .who-grid { grid-template-columns: 1fr; } }
-    .who { padding: 36px 32px; background: var(--md-surface); border-right: 1px solid var(--md-rule); }
-    .who:last-child { border-right: 0; }
-    @media (max-width: 900px) { .who { border-right: 0; border-bottom: 1px solid var(--md-rule); } }
-    .who .role { font-family: var(--md-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--md-brass); margin-bottom: 14px; }
-    .who h3 { font-family: var(--md-serif); font-weight: 400; font-size: 24px; margin: 0 0 12px; }
-    .who p { margin: 0; font-size: 15px; color: var(--md-muted); line-height: 1.6; }
-
-    .md-pricing-stakeholder-line {
-      font-family: var(--md-serif); font-style: italic; font-size: 18px;
-      color: var(--md-muted); margin: 0 0 28px;
-    }
-    .md-pricing-toggle { display: inline-flex; border: 1px solid var(--md-rule); border-radius: 2px; overflow: hidden; margin-bottom: 32px; }
-    .md-pricing-toggle button {
-      padding: 8px 16px; border: none; background: var(--md-surface); color: var(--md-muted);
-      font-size: 13px; cursor: pointer;
-    }
-    .md-pricing-toggle button.on { background: var(--md-navy); color: var(--md-on-primary); font-weight: 600; }
-    .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    @media (max-width: 1000px) { .price-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .price-grid { grid-template-columns: 1fr; } }
-    .md-price-card {
-      background: var(--md-surface); border: 1px solid var(--md-rule); border-radius: 4px;
-      padding: 32px 28px 28px; display: flex; flex-direction: column; position: relative;
-    }
-    .md-price-card.featured { border-color: var(--md-navy); box-shadow: var(--sw-shadow-modal); }
-    .md-badge {
-      position: absolute; top: -10px; left: 28px; padding: 4px 10px;
-      background: var(--md-navy); color: var(--md-on-primary);
-      font-family: var(--md-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-    }
-    .md-price-card .tier { font-family: var(--md-serif); font-size: 26px; margin: 0 0 8px; }
-    .md-price-card .summary { font-family: var(--md-serif); font-style: italic; font-size: 15px; color: var(--md-muted); margin: 0 0 24px; line-height: 1.5; }
-    .md-price-card .price { font-family: var(--md-serif); font-size: 42px; letter-spacing: -0.022em; line-height: 1; }
-    .md-price-card .price small { font-size: 15px; color: var(--md-muted); }
-    .md-price-card .billed { font-family: var(--md-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--md-muted-2); margin-top: 8px; text-transform: uppercase; }
-    .md-price-card .cap { margin: 24px 0 20px; padding: 16px 0; border-top: 1px solid var(--md-rule); border-bottom: 1px solid var(--md-rule); font-family: var(--md-serif); font-size: 15px; }
-    .md-price-card .cap .k { font-family: var(--md-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--md-muted-2); display: block; margin-bottom: 6px; }
-    .md-price-card .cap em { font-style: italic; color: var(--md-brass-2); }
-    .features { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--md-rule); }
-    .features ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
-    @media (max-width: 700px) { .features ul { grid-template-columns: 1fr; } }
-    .features li { font-size: 14.5px; color: var(--md-ink-2); padding-left: 16px; position: relative; }
-    .features li::before { content: "—"; position: absolute; left: 0; color: var(--md-brass); }
-
-    .md-contact { padding: 112px 0; background: var(--md-surface-2); }
-    .md-contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; }
-    @media (max-width: 900px) { .md-contact-grid { grid-template-columns: 1fr; gap: 48px; } }
-    .md-contact h2 {
-      font-family: var(--md-serif); font-weight: 400;
-      font-size: clamp(32px, 5vw, 52px); line-height: 1.02; letter-spacing: -0.022em; margin: 16px 0 0;
-    }
-    .md-contact h2 em { font-style: italic; color: var(--md-brass-2); font-weight: 500; }
-    .md-contact .lede { margin-top: 24px; font-family: var(--md-serif); font-style: italic; font-size: 19px; color: var(--md-muted); }
-    .md-form { display: flex; flex-direction: column; gap: 18px; }
-    .md-form label { font-family: var(--md-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--md-brass-2); display: block; margin-bottom: 6px; }
-    .md-form input, .md-form textarea {
-      width: 100%; padding: 14px 16px; background: var(--md-surface); color: var(--md-ink);
-      border: 1px solid var(--md-rule); font-size: 15.5px; border-radius: 2px;
-    }
-    .md-form textarea { min-height: 120px; font-family: var(--md-serif); }
-    .md-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 600px) { .md-form-row { grid-template-columns: 1fr; } }
-
-    .md-footer { padding: 72px 0 56px; background: var(--md-surface); border-top: 1px solid var(--md-rule); }
-    .md-foot-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 32px; border-bottom: 1px solid var(--md-rule); flex-wrap: wrap; gap: 24px; }
-    .md-foot-links { display: flex; gap: 28px; flex-wrap: wrap; }
-    .md-foot-links a { font-size: 14px; color: var(--md-muted); }
-    .md-foot-bottom {
-      padding-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-family: var(--md-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--md-muted-2);
-    }
-
-    .notes {
-      max-width: 880px; margin: 0 auto; padding: 48px 24px 80px;
-      font-size: 14px; color: var(--sw-ink-2); line-height: 1.6;
-    }
-    .notes h2 { font-family: var(--md-serif); font-weight: 400; font-size: 28px; margin: 0 0 12px; }
-    .notes table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0 24px; }
-    .notes th, .notes td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--sw-rule); vertical-align: top; }
-    .notes th { font-family: var(--md-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sw-muted); }
-  </style>
 </head>
 <body>
-
-<header class="review-header">
-  <h1>Marketing landing v2 — review deliverable</h1>
-  <p>
-    Proposed update to the live home page. Product frames are the shipped Financials, Schedule, Inspections, and portfolio UI — not invented chrome.
-    Copy follows <em>Why StructionWise?</em>. Do not claim books of record, lender-ready, or draw-proof.
-    Public copy still gates Jarvis → Zack. <a href="./README.md" style="color:var(--sw-navy);text-decoration:underline;">Implementation notes</a>
-  </p>
-  <nav class="section-nav">
-    <a href="#hero" class="rec">Hero + product tabs</a>
-    <a href="#questions">Five questions</a>
-    <a href="#financials">Financials</a>
-    <a href="#schedule">Schedule</a>
-    <a href="#inspections">Inspections</a>
-    <a href="#sample">Friday report</a>
-    <a href="#how">How it works</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#notes">Ship notes</a>
-  </nav>
-</header>
-
-<div class="page-canvas">
-
-<nav class="md-nav">
-  <div class="md-nav-inner">
-    <a href="#hero" class="md-brand" aria-label="StructionWise home">
-      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
-        <polygon points="50,18 78,32 78,52 50,38" fill="#6E5520" />
-        <polygon points="22,32 50,18 50,38 22,52" fill="#B08A3E" />
-        <polygon points="22,32 50,46 78,32 50,18" fill="#D4A95C" />
-        <g transform="translate(0, 32)">
-          <polygon points="50,18 78,32 78,52 50,38" fill="#111110" />
-          <polygon points="22,32 50,18 50,38 22,52" fill="#1B1B1F" />
-          <polygon points="22,32 50,46 78,32 50,18" fill="#4A4A52" />
-        </g>
-      </svg>
-      <span class="md-brand-word">Struction<em>Wise</em></span>
-    </a>
-    <div class="md-nav-links">
-      <a href="#pricing">Pricing</a>
-      <a href="#sample" class="md-nav-only-desktop">Demo</a>
-      <a href="#">Log in</a>
-      <a href="#contact" class="md-nav-cta">Talk to us →</a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="md-hero" id="hero">
+<!-- CONTINUATION_MARKER: this update will be replaced with full file -->
+<section class="md-band" id="questions">
   <div class="md-wrap">
-    <div class="md-hero-inner">
-      <div class="md-hero-kicker">
-        <div class="r"></div>
-        <span class="md-kicker">The Construction Stakeholder Relations Platform</span>
-      </div>
-      <h1>Portfolio insight for the people who should <em class="md-brass-em">matter most.</em></h1>
-      <p class="lede">
-        What’s blocking. What’s the schedule. What’s next. Which PCOs are open.
-        What the contract has become. Walk into the meeting without emailing the PM.
-      </p>
-      <div class="md-hero-ctas">
-        <a class="md-btn-primary" href="#contact">Talk to us →</a>
-        <a class="md-btn-ghost" href="#questions">See the operating picture</a>
-      </div>
+    <div class="md-band-hd">
+      <span class="md-kicker md-band-kicker">What they actually want to know</span>
+      <h2>Five questions. Every Friday. <em class="md-brass-em">Every job.</em></h2>
+      <p class="sub">Owners, CMs, architects, and property managers are not asking for another PM tool. They are asking for the picture.</p>
     </div>
-
-    <div class="frame" aria-label="Product preview">
-      <div class="frame-bar">
-        <div class="dots"><span></span><span></span><span></span></div>
-        <div class="url" id="frame-url">app.structionwise.com / leadership / portfolio</div>
-        <div style="width:56px"></div>
+    <div class="q-grid">
+      <div class="q-cell">
+        <div class="q-num">01 · Constraints</div>
+        <h3>What’s blocking</h3>
+        <p>Named court. Days open. The item that will stop work if it ages another week.</p>
       </div>
-      <div class="hero-tabs" role="tablist">
-        <button type="button" class="active" data-pane="portfolio" data-url="app.structionwise.com / leadership / portfolio">Portfolio</button>
-        <button type="button" data-pane="financials" data-url="app.structionwise.com / projects / riverside / financials">Financials</button>
-        <button type="button" data-pane="schedule" data-url="app.structionwise.com / projects / riverside / schedule">Schedule</button>
-        <button type="button" data-pane="inspections" data-url="app.structionwise.com / projects / riverside / inspections">Inspections</button>
+      <div class="q-cell">
+        <div class="q-num">02 · Schedule</div>
+        <h3>What moved</h3>
+        <p>The live MS Project file, as a Gantt. After a re-upload: did TCO slip, or pull in?</p>
       </div>
-
-      <!-- Portfolio -->
-      <div class="hero-pane active" id="pane-portfolio">
-        <div class="dash">
-          <div class="kicker">Leadership</div>
-          <h2 class="page-title">Operating <em style="font-style:italic;color:var(--sw-muted)">Picture</em></h2>
-          <p class="subtitle">A weekly read across every active project — health, reports, and open constraints in one place.</p>
-          <div class="brief">
-            <div class="k">Week of May 25 · Portfolio brief · 10 projects reporting</div>
-            <p>Northgate Distribution picked up 2 new open constraints this week. Metro Transit Hub’s AHJ inspection item crossed 14 days. Riverside Medical resolved the sprinkler shop-drawing hold.</p>
-          </div>
-          <div class="card">
-            <div class="card-head"><h3>Projects <em>· portfolio</em></h3><span class="em">ALL 10 →</span></div>
-            <table class="ui">
-              <thead>
-                <tr><th>Project</th><th>Health</th><th>Latest report</th><th class="num">Open</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">Riverside Medical Center</strong><div class="sub">Charleston, SC</div></td>
-                  <td><span class="rag amber"></span></td>
-                  <td><span class="chip green"><span class="dot"></span>Delivered</span></td>
-                  <td class="num"><span class="open-n warn">4</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">Harbor Point Office</strong><div class="sub">Boston, MA</div></td>
-                  <td><span class="rag green"></span></td>
-                  <td><span class="chip navy"><span class="dot"></span>Pending approval</span></td>
-                  <td class="num"><span class="open-n">1</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">Northgate Distribution</strong><div class="sub">Dallas, TX</div></td>
-                  <td><span class="rag red"></span></td>
-                  <td><span class="chip green"><span class="dot"></span>Delivered</span></td>
-                  <td class="num"><span class="open-n warn">7</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">Lakewood Elementary Expansion</strong><div class="sub">Denver, CO</div></td>
-                  <td><span class="rag green"></span></td>
-                  <td><span class="chip green"><span class="dot"></span>Delivered</span></td>
-                  <td class="num"><span class="open-n" style="color:var(--sw-muted-2)">0</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">Metro Transit Hub</strong><div class="sub">Atlanta, GA</div></td>
-                  <td><span class="rag red"></span></td>
-                  <td><span class="chip green"><span class="dot"></span>Delivered</span></td>
-                  <td class="num"><span class="open-n warn">5</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <div class="q-cell">
+        <div class="q-num">03 · Milestone</div>
+        <h3>What’s next</h3>
+        <p>Key dates from the schedule — construction start, inspections, TCO, move-in — not a 400-line WBS dump.</p>
       </div>
-
-      <!-- Financials -->
-      <div class="hero-pane" id="pane-financials">
-        <div class="dash">
-          <div class="kicker">Tenant Improvement · Active</div>
-          <h2 class="page-title">Cane Bay Medical Suite 240</h2>
-          <p class="subtitle">1240 Hospital Drive, Charleston, SC · Est. Dec 2026</p>
-          <div class="kpi-strip">
-            <div class="kpi-cell">
-              <div class="kpi-label">Original contract</div>
-              <div class="kpi-value">$4,850,000</div>
-              <div class="kpi-sub">Set Mar 12, 2026</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-label">Approved changes</div>
-              <div class="kpi-value">+$312,400</div>
-              <div class="kpi-sub positive">6 change orders</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-label">Revised contract</div>
-              <div class="kpi-value">$5,162,400</div>
-              <div class="kpi-sub">+6.4% from original</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-label">Pending changes</div>
-              <div class="kpi-value muted">$187,250</div>
-              <div class="kpi-sub">3 in approval</div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-head">
-              <h3>Change orders <em>· PCOs &amp; approved COs</em></h3>
-              <button class="btn-navy" type="button">Export PCO Log</button>
-            </div>
-            <table class="ui">
-              <thead>
-                <tr><th>CO #</th><th>Title</th><th class="num">Amount</th><th>Status</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">PCO-014</strong></td>
-                  <td>ASI 014 — mullion depth revision<div class="sub">Owner rep · Step 2 of 3</div></td>
-                  <td class="num"><span class="amount positive">$48,750</span></td>
-                  <td><span class="chip navy"><span class="dot"></span>Under review</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">PCO-013</strong></td>
-                  <td>Added fire dampers — Level 2 corridor<div class="sub">Owner · Step 3 of 3</div></td>
-                  <td class="num"><span class="amount positive">$22,100</span></td>
-                  <td><span class="chip amber"><span class="dot"></span>Awaiting PM</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">CO-011</strong></td>
-                  <td>Structural embed relocation — Grid C-4</td>
-                  <td class="num"><span class="amount positive">$31,200</span></td>
-                  <td><span class="chip green"><span class="dot"></span>Approved</span></td>
-                </tr>
-                <tr>
-                  <td><strong style="color:var(--sw-ink)">CO-009</strong></td>
-                  <td>Credit — deleted scope, alternate ceiling</td>
-                  <td class="num"><span class="amount negative">−$18,500</span></td>
-                  <td><span class="chip green"><span class="dot"></span>Approved</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <div class="q-cell">
+        <div class="q-num">04 · PCOs</div>
+        <h3>What’s in play</h3>
+        <p>Every proposed change, whose step it is on, and whether it is still a PCO or a signed CO.</p>
       </div>
-
-      <!-- Schedule -->
-      <div class="hero-pane" id="pane-schedule">
-        <div class="dash">
-          <div class="kicker">Project · Tenant Improvement</div>
-          <h2 class="page-title">Riverside Medical — Suite 400</h2>
-          <p class="subtitle">Schedule v8 uploaded Aug 13 · compared to v7 (Aug 1)</p>
-          <div class="card">
-            <div class="card-head"><h3>Key dates <span class="em">· from the current schedule</span></h3></div>
-            <div class="lead-line"><strong>TCO inspections moved +8 days</strong> — largest change vs last upload.</div>
-            <div class="kd-row past"><span class="kd-label">Construction start</span><span class="kd-date">Jun 2</span><span></span></div>
-            <div class="kd-row next"><span class="kd-label">Wall inspections</span><span class="kd-date">Aug 14</span><span class="chip plus">+3 days</span></div>
-            <div class="kd-row"><span class="kd-label">Above-ceiling inspections</span><span class="kd-date">Sep 3</span><span class="chip minus">−2 days</span></div>
-            <div class="kd-row"><span class="kd-label">TCO inspections</span><span class="kd-date">Nov 12</span><span class="chip plus">+8 days</span></div>
-            <div class="kd-row"><span class="kd-label">Occupant move-in</span><span class="kd-date">Nov 18</span><span></span></div>
-          </div>
-          <div class="card">
-            <div class="gantt-toolbar">
-              <div class="gantt-meta"><strong>Riverside_Suite400_v8.mpp</strong> · v8 · Aug 13</div>
-              <div class="zoom"><span>Week</span><span class="on">Month</span><span>Quarter</span></div>
-            </div>
-            <div class="gantt-scroll">
-              <div class="gantt">
-                <div class="gantt-names">
-                  <div class="gantt-name-head">Task</div>
-                  <div class="wbs-row summary">Mobilization</div>
-                  <div class="wbs-row l2">Site fence &amp; temp power</div>
-                  <div class="wbs-row summary">Framing</div>
-                  <div class="wbs-row l2 flash">◆ Wall inspections</div>
-                  <div class="wbs-row summary">MEP rough-in</div>
-                  <div class="wbs-row l2">Above-ceiling inspections</div>
-                  <div class="wbs-row">◆ TCO inspections</div>
-                  <div class="wbs-row">◆ Occupant move-in</div>
-                </div>
-                <div>
-                  <div class="gantt-scale"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
-                  <div class="bars">
-                    <div class="bar-row"><div class="bar summary" style="left:12px;width:48px"></div></div>
-                    <div class="bar-row"><div class="bar" style="left:12px;width:36px"></div></div>
-                    <div class="bar-row"><div class="bar summary" style="left:110px;width:120px"></div></div>
-                    <div class="bar-row"><div class="diamond critical" style="left:210px"></div></div>
-                    <div class="bar-row"><div class="bar summary critical" style="left:200px;width:90px"></div></div>
-                    <div class="bar-row"><div class="diamond" style="left:280px"></div></div>
-                    <div class="bar-row"><div class="diamond critical" style="left:450px"></div></div>
-                    <div class="bar-row"><div class="diamond" style="left:490px"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Inspections -->
-      <div class="hero-pane" id="pane-inspections">
-        <div class="dash">
-          <div class="kicker">Tenant Improvement · Charleston, SC</div>
-          <h2 class="page-title">Riverside Office Complex</h2>
-          <p class="subtitle">Est. Dec 2026 · 4 open constraints</p>
-          <div class="card">
-            <div class="card-head">
-              <h3>Inspection progress <em>· 9 tracked</em></h3>
-              <span class="chip green"><span class="dot"></span>4 passed</span>
-            </div>
-            <div class="summary-grid">
-              <div class="summary-stat"><div class="num" style="color:var(--sw-green)">4</div><div class="lbl">Passed</div></div>
-              <div class="summary-stat"><div class="num" style="color:var(--sw-navy)">2</div><div class="lbl">Called in</div></div>
-              <div class="summary-stat"><div class="num" style="color:var(--sw-red)">3</div><div class="lbl">Not passed</div></div>
-            </div>
-            <div class="progress-wrap">
-              <div class="progress-bar"><div class="seg-passed"></div><div class="seg-called"></div><div class="seg-open"></div></div>
-              <div class="progress-legend"><span>44% passed</span><span>22% awaiting</span><span>33% open</span></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="permit-head">
-              <div>
-                <div class="title">Building Permit BP-2024-1182</div>
-                <div class="meta">County AHJ · 5 inspections</div>
-              </div>
-              <span class="chip amber"><span class="dot"></span>2 open</span>
-            </div>
-            <div class="permit-body">
-              <div class="insp-row">
-                <span>Foundation / footing</span><span class="insp-date">Aug 12</span>
-                <div class="status-toggle"><span>Not passed</span><span>Called in</span><span class="sel-green">Passed</span></div>
-              </div>
-              <div class="insp-row">
-                <span>Framing</span><span class="insp-date">Sep 3</span>
-                <div class="status-toggle"><span>Not passed</span><span class="sel-navy">Called in</span><span>Passed</span></div>
-              </div>
-              <div class="sub-permit">
-                <div class="sub-title">Electrical sub-permit EL-2024-442</div>
-                <div class="insp-row">
-                  <span>Rough-in electrical</span><span class="insp-date">Sep 10</span>
-                  <div class="status-toggle"><span class="sel-red">Not passed</span><span>Called in</span><span>Passed</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="q-cell">
+        <div class="q-num">05 · Contract</div>
+        <h3>What’s the delta</h3>
+        <p>Original. Approved. Revised. Pending exposure. Contract-sum math — not the books.</p>
       </div>
     </div>
   </div>
 </section>
+<section class="md-band" id="financials">
+  <div class="md-wrap">
+    <div class="split">
+      <div class="split-copy">
+        <span class="md-kicker">Financials</span>
+        <h3>The change-order log your meeting already needs.</h3>
+        <p>Original contract, approved changes, revised total, pending exposure. Host the package. Route GC → CM → owner. Sign in-app or by magic link — stakeholders never pay a seat.</p>
+        <p>This is contract administration: what is proposed, approved, or coming, and what that does to the contract sum. Your ERP stays the books.</p>
+        <p class="fine">Export the PCO Log as a landscape print / PDF. We do not generate official AIA forms, post to a GL, or claim GAAP.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="md-band" id="schedule" style="background:var(--md-surface)">
+  <div class="md-wrap">
+    <div class="split-copy">
+      <span class="md-kicker">Schedule</span>
+      <h3>The file you already author. The dates the meeting cares about.</h3>
+      <p>Upload the MS Project file. We render a read-only Gantt. Key dates come from milestone-flagged tasks.</p>
+    </div>
+  </div>
+</section>
+<section class="md-band" id="inspections">
+  <div class="md-wrap">
+    <div class="split-copy">
+      <span class="md-kicker">Inspections</span>
+      <h3>Permit status without reading six Fridays of reports.</h3>
+      <p>Permits, sub-permits, and the inspections under them. Three statuses the field already uses: not passed, called in, passed.</p>
+    </div>
+  </div>
+</section>
+<section class="md-band" id="sample">
+  <div class="md-wrap">
+    <div class="md-band-hd">
+      <span class="md-kicker md-band-kicker">The Friday deliverable</span>
+      <h2>The report they already <em class="md-brass-em">love.</em></h2>
+      <p class="sub">The weekly stakeholder update is still the wedge. Financials, schedule, and inspections are the operating picture behind it — not a replacement for Friday.</p>
+    </div>
+  </div>
+</section>
+<section class="md-band" id="how">
+  <div class="md-wrap">
+    <div class="md-band-hd">
+      <span class="md-kicker md-band-kicker">How it works</span>
+      <h2>Capture. Surface. <em class="md-brass-em">Communicate.</em></h2>
+      <p class="sub">Three layers. The new tabs live in Surface. Friday still lives in Communicate.</p>
+    </div>
+    <div class="md-layers">
+      <div class="md-layer">
+        <div class="md-layer-num">Layer 1 — Capture</div>
+        <h3>Structured input from the field and office.</h3>
+        <p>Mobile and web collect this week, next week, open constraints, and photos. Office uploads the schedule file, logs PCOs, and updates inspections.</p>
+      </div>
+      <div class="md-layer">
+        <div class="md-layer-num">Layer 2 — Surface</div>
+        <h3>The operating picture, on the project.</h3>
+        <p>Constraints with court and age. Contract value and pending change exposure. Key dates vs last upload. Permit status at a glance.</p>
+      </div>
+      <div class="md-layer">
+        <div class="md-layer-num">Layer 3 — Communicate</div>
+        <h3>Approve &amp; Send. Magic link. No seat tax.</h3>
+        <p>One click creates the branded weekly report. Owners, architects, CMs, and property management open a secure link. Stakeholders are free forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="md-band" id="who" style="background:var(--md-surface)">
+  <div class="md-wrap">
+    <div class="md-band-hd">
+      <span class="md-kicker md-band-kicker">Who it is for</span>
+      <h2>The people the industry <em class="md-brass-em">forgot.</em></h2>
+      <p class="sub">There is a plethora of tools for PMs, subs, and drones. There is almost nothing built for the client, the CM, the internal GC stakeholder, the architect, or property management.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who">
+        <div class="role">Owner · CM · bank CRE</div>
+        <h3>Eight jobs. Five GCs. One hour.</h3>
+        <p>Portfolio truth is still assembled from email and spreadsheets. We are an oversight layer — not your draw package, and not the GC’s books.</p>
+      </div>
+      <div class="who">
+        <div class="role">GC leadership</div>
+        <h3>Thirty interiors. No walk of every site.</h3>
+        <p>See which jobs have schedule risk and which constraints have sat two weeks. Intervene from the operating picture.</p>
+      </div>
+      <div class="who">
+        <div class="role">Project engineer</div>
+        <h3>Friday, 4:55pm.</h3>
+        <p>Stop copying last week’s report, swapping photos, and hunting schedule concerns. Capture during the week. Approve &amp; Send on Friday.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="md-band" id="pricing">
+  <div class="md-wrap">
+    <div class="md-band-hd">
+      <span class="md-kicker md-band-kicker">Pricing</span>
+      <h2>Metered by projects. <em class="md-brass-em">Never by seats.</em></h2>
+      <p class="sub">Stakeholders receive updates free. Firms that want portfolio command across projects pay.</p>
+    </div>
+    <p class="md-pricing-stakeholder-line">Report receipt, PDF download, and PCO sign stay free. A corporate email domain never auto-grants the firm.</p>
+    <div class="price-grid">
+      <div class="md-price-card">
+        <div class="tier">Foundation</div>
+        <div class="summary">For a single project team running a few jobs at a time.</div>
+        <div class="price"><span class="amt">$699</span><small>/mo</small></div>
+        <div class="cap"><span class="k">Capacity</span><em>Up to 10 active projects</em></div>
+        <a class="md-btn-primary" href="#contact">Start now →</a>
+      </div>
+      <div class="md-price-card featured">
+        <div class="md-badge">Most popular</div>
+        <div class="tier">Professional</div>
+        <div class="summary">For a growing GC with multiple PEs and concurrent projects.</div>
+        <div class="price"><span class="amt">$1,499</span><small>/mo</small></div>
+        <div class="cap"><span class="k">Capacity</span><em>Up to 25 active projects</em></div>
+        <a class="md-btn-primary" href="#contact">Start now →</a>
+      </div>
+      <div class="md-price-card">
+        <div class="tier">Portfolio</div>
+        <div class="summary">For mid-market GCs with a full book of active jobs.</div>
+        <div class="price"><span class="amt">$2,999</span><small>/mo</small></div>
+        <div class="cap"><span class="k">Capacity</span><em>Up to 50 active projects</em></div>
+        <a class="md-btn-primary" href="#contact">Start now →</a>
+      </div>
+      <div class="md-price-card">
+        <div class="tier">Enterprise</div>
+        <div class="summary">51+ projects or enterprise requirements — sized with you.</div>
+        <div class="price">Custom</div>
+        <div class="cap"><span class="k">Capacity</span><em>51+ active projects</em></div>
+        <a class="md-btn-primary" href="#contact">Talk to us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="md-contact" id="contact">
+  <div class="md-wrap">
+    <div class="md-contact-grid">
+      <div>
+        <span class="md-kicker">Talk to us</span>
+        <h2>Have any questions? <em>Ready to get started?</em></h2>
+        <p class="lede">Send us a note and we’ll get back to you within one business day.</p>
+      </div>
+      <form class="md-form" action="#" method="post" onsubmit="return false;">
+        <div class="md-form-row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@firm.com" />
+          </div>
+        </div>
+        <div>
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" placeholder="Firm name" />
+        </div>
+        <div>
+          <label for="msg">Message</label>
+          <textarea id="msg" name="message" placeholder="What are you trying to see across your jobs?"></textarea>
+        </div>
+        <button class="md-btn-primary" type="submit">Send →</button>
+      </form>
+    </div>
+  </div>
+</section>
+<footer class="md-footer">
+  <div class="md-wrap">
+    <div class="md-foot-top">
+      <span class="md-brand-word" style="font-size:18px">Powered by Struction<em style="font-size:19px">Wise</em></span>
+      <div class="md-foot-links">
+        <a href="#pricing">Pricing</a>
+        <a href="#sample">Demo</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="md-foot-bottom">
+      <span>© 2026 StructionWise. All rights reserved.</span>
+      <span>Built for builders.</span>
+    </div>
+  </div>
+</footer>
+<section class="notes" id="notes">
+  <h2>Ship notes (not on the live page)</h2>
+  <p>Implement in <code>apps/web/src/app/(marketing)/page.tsx</code> after Zack signs off. Do not serve this HTML as a Next route.</p>
+  <p><strong>Do not say on the live site:</strong> books of record, project accounting, GAAP, job-cost, lender-ready, draw-proof, official AIA G701/G702.</p>
+</section>
+<script>
+  document.querySelectorAll(".hero-tabs button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".hero-tabs button").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".hero-pane").forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      var pane = document.getElementById("pane-" + btn.getAttribute("data-pane"));
+      if (pane) pane.classList.add("active");
+      var url = document.getElementById("frame-url");
+      if (url) url.textContent = btn.getAttribute("data-url") || "";
+    });
+  });
+  document.querySelectorAll(".md-pricing-toggle button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".md-pricing-toggle button").forEach(function (b) { b.classList.remove("on"); });
+      btn.classList.add("on");
+      var cycle = btn.getAttribute("data-cycle");
+      document.querySelectorAll(".md-price-card .price[data-monthly]").forEach(function (el) {
+        var amt = el.querySelector(".amt");
+        if (amt) amt.textContent = el.getAttribute("data-" + cycle);
+      });
+      document.querySelectorAll(".md-price-card .billed[data-monthly]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + cycle);
+      });
+    });
+  });
+</script>
+</body>
+</html>

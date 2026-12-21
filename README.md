@@ -1,9 +1,11 @@
-# StructionWise marketing landing v2 preview
+# StructionWise Facility Services — archived preview
 
-Temporary public preview so Zack can open the landing HTML on a phone.
+This repository is an **archived, non-production preview**. It is not the live site and should not be indexed as one.
 
-**Open on phone:** https://htmlpreview.github.io/?https://raw.githubusercontent.com/holleyzack8-gif/structionwise-landing-v2-preview/main/landing.html
+**Live site:** [https://structionwise.com/](https://structionwise.com/)
 
-Raw file: https://raw.githubusercontent.com/holleyzack8-gif/structionwise-landing-v2-preview/main/landing.html
+StructionWise Facility Services provides commercial office cleaning, post-construction cleaning, suite turnover cleaning, deep office cleaning, and commercial window cleaning in Huntersville, Cornelius, Davidson, Mooresville, and greater Charlotte, NC.
 
-Not production. Do not treat this repo as the live marketing site.
+Contact: [zack@structionwise.com](mailto:zack@structionwise.com)
+
+`index.html` and `landing.html` are lightweight stand-in pages. They include `noindex, nofollow` and a canonical URL pointing at [https://structionwise.com/](https://structionwise.com/) so this public preview is not treated as a software product.
